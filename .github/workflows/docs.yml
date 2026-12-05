@@ -94,8 +94,11 @@ jobs:
         run: go run ./tools/conformancefigure --root content/en
 
       # The examples carry their answers in `# =>` comments; this runs them.
-      # rbgo is built from the ruby repository's main so they are judged against
-      # the interpreter these pages describe. An interpreter that cannot be
+      # rbgo is the release pinned in tools/rbgo/go.mod, so they are judged
+      # against a released interpreter, and a new tag of the ruby repository
+      # cannot turn this lane red during sum.golang.org's lag. Bump it with
+      #   go -C tools/rbgo get -tool github.com/go-embedded-ruby/ruby/cmd/rbgo@vX
+      # when the pages describe a newer release. An interpreter that cannot be
       # produced exits 2 -- a REFUSAL, not a pass.
       - name: The Ruby examples print what the pages say they print
         run: |
