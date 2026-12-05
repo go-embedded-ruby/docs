@@ -99,7 +99,8 @@ jobs:
       # cannot turn this lane red during sum.golang.org's lag. Bump it with
       #   go -C tools/rbgo get -tool github.com/go-embedded-ruby/ruby/cmd/rbgo@vX
       # when the pages describe a newer release. An interpreter that cannot be
-      # produced exits 2 -- a REFUSAL, not a pass.
+      # produced fails this step (go install exits non-zero) -- a REFUSAL, not
+      # a pass.
       - name: The Ruby examples print what the pages say they print
         run: |
           # GOBIN names the destination: `go install` otherwise writes to
