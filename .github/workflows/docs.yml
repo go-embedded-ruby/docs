@@ -102,7 +102,7 @@ jobs:
           # GOBIN names the destination: `go install` otherwise writes to
           # $(go env GOPATH)/bin, and an install that lands elsewhere looks
           # exactly like one that worked.
-          GOBIN=/tmp go install github.com/go-embedded-ruby/ruby/cmd/rbgo@main
+          GOBIN=/tmp go -C "${{ github.workspace }}/tools/rbgo" install github.com/go-embedded-ruby/ruby/cmd/rbgo
           go run ./tools/docexample --rbgo /tmp/rbgo --root content/en
 
       # docexample judges the examples that claim an answer -- 11 of them. The
@@ -171,6 +171,13 @@ jobs:
           path: gh-pages
           fetch-depth: 0
 
+      # The tools/ side modules live on main; the gh-pages checkout above no
+      # longer has them once it switches branch, so read them from a second
+      # checkout of this commit.
+      - uses: actions/checkout@v7
+        with:
+          path: src
+
       - name: Switch to gh-pages
         working-directory: gh-pages
         run: |
@@ -205,7 +212,7 @@ jobs:
       # redirecting to it, and removes the misplaced docs/ directory once.
       - name: Publish ${{ needs.build.outputs.version }}
         run: >-
-          go run github.com/go-fleettools/fleettools/cmd/pagespublish@v0.26.0
+          "$(go -C "${{ github.workspace }}/src/tools/pagespublish" tool -n github.com/go-fleettools/fleettools/cmd/pagespublish)"
           "${{ needs.build.outputs.version }}" site gh-pages
 
       - name: Push gh-pages
@@ -237,6 +244,6 @@ jobs:
         run: |
           umask 077
           printf '%s' "${GH_TOKEN}" > "${RUNNER_TEMP}/pages-token"
-          go run github.com/go-fleettools/fleettools/cmd/pagesbuild@v0.80.0 \
+          "$(go -C "${{ github.workspace }}/src/tools/pagesbuild" tool -n github.com/go-fleettools/fleettools/cmd/pagesbuild)" \
             --token-file "${RUNNER_TEMP}/pages-token" \
             "${GITHUB_REPOSITORY}" "${{ steps.push.outputs.sha }}"

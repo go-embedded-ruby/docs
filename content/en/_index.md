@@ -13,7 +13,7 @@ C toolchain and no libruby.
 **How complete is it?** It passes **24,106** of ruby/spec's `language/` + `core/`
 examples — a large and growing subset of Ruby, and **not** a drop-in replacement for
 CRuby. That count is taken with ruby/spec's own version guards set to resolve at
-Ruby **4.0.9**, the version this runtime reports and the latest MRI release: the
+Ruby **4.0.10**, the version this runtime reports and the latest MRI release: the
 examples behind a `ruby_version_is "4.0"` guard are counted, and those behind
 `ruby_version_is ""..."4.0"` are no longer asked for. The move from 3.4.1 was
 measured before it was made, both engines built from one commit minus the
