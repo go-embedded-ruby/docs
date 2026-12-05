@@ -164,13 +164,13 @@ workflow enforces it on every push and pull request.
 {{< callout type="info" >}}
 **The gate's current total is **24 106****
 
-Counted with ruby/spec's version guards set to resolve at Ruby **4.0.9** — the
+Counted with ruby/spec's version guards set to resolve at Ruby **4.0.10** — the
 version `RUBY_VERSION` reports and the version the shim measures at, since
 `CUR_VERSION = RUBY_VERSION`. That selects the population before any counting
 happens, so the total is still not a percentage of Ruby; see
 [Known limitations](#known-limitations).
 
-The baseline was re-recorded at 4.0.9 **on the pinned runner that enforces
+The baseline is recorded **on the pinned runner that enforces
 it**, not on a developer's machine — one laptop reads +9 against CI for no
 change in the code at all.
 
