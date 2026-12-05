@@ -102,7 +102,7 @@ jobs:
           # GOBIN names the destination: `go install` otherwise writes to
           # $(go env GOPATH)/bin, and an install that lands elsewhere looks
           # exactly like one that worked.
-          GOBIN=/tmp go install github.com/go-embedded-ruby/ruby/cmd/rbgo@main
+          GOBIN=/tmp go -C "${{ github.workspace }}/tools/rbgo" install github.com/go-embedded-ruby/ruby/cmd/rbgo
           go run ./tools/docexample --rbgo /tmp/rbgo --root content/en
 
       # docexample judges the examples that claim an answer -- 11 of them. The
